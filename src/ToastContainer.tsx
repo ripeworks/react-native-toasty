@@ -37,7 +37,11 @@ export default function ToastContainer({
   return (
     <View
       pointerEvents="none"
-      style={[styles.container, position === "bottom" && styles.positionBottom]}
+      style={[
+        StyleSheet.absoluteFill,
+        styles.container,
+        position === "bottom" && styles.positionBottom,
+      ]}
     >
       <Pressable
         pointerEvents="auto"
@@ -52,8 +56,8 @@ export default function ToastContainer({
                     ? 16
                     : -16
                   : position === "top"
-                  ? "-100%"
-                  : "100%",
+                    ? "-100%"
+                    : "100%",
               },
             ],
           },
@@ -68,7 +72,6 @@ export default function ToastContainer({
 
 const styles = StyleSheet.create({
   container: {
-    ...StyleSheet.absoluteFillObject,
     // @ts-ignore
     position: "fixed",
     alignItems: "center",
