@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { View, Pressable, StyleSheet } from "react-native";
 
 import { ToastMessage } from "./types";
@@ -17,6 +18,19 @@ export default function ToastContainer({
   children,
 }: Props) {
   const [slide, setSlide] = useState(false);
+  const [portalEl, setPortalEl] = useState<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = document.createElement("div");
+    el.style.zIndex = "10000";
+    el.style.position = "relative";
+    document.body.appendChild(el);
+    setPortalEl(el);
+
+    return () => {
+      document.body.removeChild(el);
+    };
+  }, []);
 
   function onDismiss() {
     setSlide(false);
@@ -34,7 +48,7 @@ export default function ToastContainer({
     setSlide(true);
   }, []);
 
-  return (
+  const content = (
     <View
       pointerEvents="none"
       style={[
@@ -68,6 +82,12 @@ export default function ToastContainer({
       </Pressable>
     </View>
   );
+
+  if (portalEl) {
+    return createPortal(content, portalEl);
+  }
+
+  return content;
 }
 
 const styles = StyleSheet.create({
